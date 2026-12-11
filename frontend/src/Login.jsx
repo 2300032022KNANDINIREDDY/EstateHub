@@ -25,7 +25,7 @@ function Login() {
 
       // Save JWT token and user details
       localStorage.setItem('token', response.data.token);
-      localStorage.setItem('user', JSON.stringify(response.data.user));
+      localStorage.setItem('user', JSON.stringify(response.data.data));
 
       setMessage('Login successful!');
       navigate('/dashboard');
