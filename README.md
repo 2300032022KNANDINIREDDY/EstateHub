@@ -1,1 +1,145 @@
-# EstateHub – Real Estate Management Platform\n\nEstateHub is a full-stack real estate web application built using the MERN stack. It allows users to browse properties, search and filter listings, view property details, and submit enquiries. Authenticated users can manage property listings and access dashboard statistics.\n\n## Technologies Used\n\n- **Frontend:** React.js, Vite, JavaScript, CSS\n- **Backend:** Node.js, Express.js\n- **Database:** MongoDB Atlas, Mongoose\n- **Authentication:** JWT (JSON Web Tokens), bcryptjs\n- **API Communication:** Axios\n- **Development Tools:** VS Code, Postman, Git, GitHub\n\n## Features\n\n### Property Management\n- View available property listings.\n- Search properties by title and location.\n- Filter properties by type, status, and price range.\n- View detailed property information.\n- Add new property listings.\n- Edit existing property details.\n- Delete property listings.\n\n### User Authentication\n- User registration and login.\n- Password hashing using bcryptjs.\n- JWT-based authentication.\n- Protected routes for authenticated users.\n- Logout functionality.\n\n### Enquiry Management\n- Submit enquiries for properties.\n- View submitted enquiries.\n- Update enquiry status (New, Contacted, Closed).\n- Delete enquiries.\n- Validate enquiry details before submission.\n\n### Dashboard\n- View total properties.\n- View available, sold, and rented properties.\n- View total enquiries.\n\n## Project Structure\n\n```text\nEstateHub/\n├── frontend/\n│   └── src/\n│       ├── services/\n│       ├── components/\n│       └── pages/\n│\n├── backend/\n│   └── server/\n│       ├── config/\n│       ├── controllers/\n│       ├── middleware/\n│       ├── models/\n│       ├── routes/\n│       ├── server.js\n│       ├── .env.example\n│       └── package.json\n│\n├── .gitignore\n└── README.md\n```\n\n## Installation and Setup\n\n### Prerequisites\n- Node.js and npm\n- MongoDB Atlas account or MongoDB connection string\n- Git\n\n### 1. Clone the repository\n\n```bash\ngit clone YOUR_GITHUB_REPOSITORY_URL\ncd EstateHub\n```\n\n### 2. Setup the backend\n\n```bash\ncd backend/server\nnpm install\n```\n\nCreate a `.env` file inside `backend/server/`:\n\n```env\nPORT=5000\nMONGO_URI=your_mongodb_connection_string\nJWT_SECRET=your_long_random_secret\n```\n\nStart the backend:\n\n```bash\nnpm run dev\n```\n\n### 3. Setup the frontend\n\nOpen another terminal:\n\n```bash\ncd frontend\nnpm install\nnpm run dev\n```\n\nOpen the local URL displayed by Vite, usually:\n\n`http://localhost:5173`\n\n## API Endpoints\n\n| Method | Endpoint | Description |\n|---|---|---|\n| POST | `/api/auth/register` | Register a user |\n| POST | `/api/auth/login` | Login |\n| GET | `/api/properties` | Get all properties |\n| GET | `/api/properties/:id` | Get property details |\n| POST | `/api/properties` | Add a property (protected) |\n| PUT | `/api/properties/:id` | Update a property (protected) |\n| DELETE | `/api/properties/:id` | Delete a property (protected) |\n| POST | `/api/enquiries` | Submit an enquiry |\n| GET | `/api/enquiries` | Get enquiries (protected) |\n| PATCH | `/api/enquiries/:id/status` | Update enquiry status (protected) |\n| DELETE | `/api/enquiries/:id` | Delete an enquiry (protected) |\n| GET | `/api/dashboard/stats` | Get dashboard statistics (protected) |\n\nProtected endpoints require a valid JWT token in the Authorization header.\n\n## Project Status\n\nThe core application functionality has been implemented and manually tested, including property management, authentication, enquiry management, and dashboard statistics.\n\nFurther improvements and documentation are ongoing.\n\n## About\n\nThis project is part of my full-stack development learning journey. It helped me gain practical experience in building REST APIs, connecting a React frontend with a MongoDB database, implementing authentication, and managing application data.\n
+# EstateHub – Real Estate Management Platform
+
+EstateHub is a full-stack real estate web application built using the MERN stack. It allows users to browse properties, search and filter listings, view property details, and submit enquiries. Authenticated users can manage property listings and access dashboard statistics.
+
+## Technologies Used
+
+- **Frontend:** React.js, Vite, JavaScript, CSS
+- **Backend:** Node.js, Express.js
+- **Database:** MongoDB Atlas, Mongoose
+- **Authentication:** JWT (JSON Web Tokens), bcryptjs
+- **API Communication:** Axios
+- **Development Tools:** VS Code, Postman, Git, GitHub
+
+## Features
+
+### Property Management
+- View available property listings.
+- Search properties by title and location.
+- Filter properties by type, status, and price range.
+- View detailed property information.
+- Add new property listings.
+- Edit existing property details.
+- Delete property listings.
+
+### User Authentication
+- User registration and login.
+- Password hashing using bcryptjs.
+- JWT-based authentication.
+- Protected routes for authenticated users.
+- Logout functionality.
+
+### Enquiry Management
+- Submit enquiries for properties.
+- View submitted enquiries.
+- Update enquiry status (New, Contacted, Closed).
+- Delete enquiries.
+- Validate enquiry details before submission.
+
+### Dashboard
+- View total properties.
+- View available, sold, and rented properties.
+- View total enquiries.
+
+## Project Structure
+
+```text
+EstateHub/
+├── frontend/
+│   └── src/
+│       ├── services/
+│       ├── components/
+│       └── pages/
+│
+├── backend/
+│   └── server/
+│       ├── config/
+│       ├── controllers/
+│       ├── middleware/
+│       ├── models/
+│       ├── routes/
+│       ├── server.js
+│       ├── .env.example
+│       └── package.json
+│
+├── .gitignore
+└── README.md
+```
+
+## Installation and Setup
+
+### Prerequisites
+- Node.js and npm
+- MongoDB Atlas account or MongoDB connection string
+- Git
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/2300032022KNANDINIREDDY/EstateHub.git
+cd EstateHub
+```
+
+### 2. Setup the backend
+
+```bash
+cd backend/server
+npm install
+```
+
+Create a `.env` file inside `backend/server/`:
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_long_random_secret
+```
+
+Start the backend:
+
+```bash
+npm run dev
+```
+
+### 3. Setup the frontend
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open the local URL displayed by Vite, usually:
+
+`http://localhost:5173`
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Register a user |
+| POST | `/api/auth/login` | Login |
+| GET | `/api/properties` | Get all properties |
+| GET | `/api/properties/:id` | Get property details |
+| POST | `/api/properties` | Add a property (protected) |
+| PUT | `/api/properties/:id` | Update a property (protected) |
+| DELETE | `/api/properties/:id` | Delete a property (protected) |
+| POST | `/api/enquiries` | Submit an enquiry |
+| GET | `/api/enquiries` | Get enquiries (protected) |
+| PATCH | `/api/enquiries/:id/status` | Update enquiry status (protected) |
+| DELETE | `/api/enquiries/:id` | Delete an enquiry (protected) |
+| GET | `/api/dashboard/stats` | Get dashboard statistics (protected) |
+
+Protected endpoints require a valid JWT token in the Authorization header.
+
+## Project Status
+
+The core application functionality has been implemented and manually tested, including property management, authentication, enquiry management, and dashboard statistics.
+
+Further improvements and documentation are ongoing.
+
+## About
+
+This project is part of my full-stack development learning journey. It helped me gain practical experience in building REST APIs, connecting a React frontend with a MongoDB database, implementing authentication, and managing application data.
