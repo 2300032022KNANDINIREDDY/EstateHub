@@ -140,6 +140,48 @@ The core application functionality has been implemented and manually tested, inc
 
 Further improvements and documentation are ongoing.
 
+
+## CodeZero – AI-Assisted Development
+
+CodeZero, developed by Frigga Labs, was used during development to review the EstateHub application, identify potential issues, and assist with code analysis.
+
+### Tasks Performed
+
+**Task 1: Architecture and Authentication Review**
+- Reviewed the application structure and authentication flow.
+- Identified a mismatch between the backend login response and frontend expectations.
+- Verified and corrected the login response handling.
+- Tested the login functionality after the fix.
+
+**Task 2: Property Management Review**
+- Reviewed property creation, retrieval, updating, and deletion.
+- Identified an issue with the property edit page when fetching property details failed.
+- Improved error handling for failed property fetch requests.
+- Verified property management functionality.
+
+**Task 3: Enquiry Management Review**
+- Reviewed enquiry creation, listing, status updates, and deletion.
+- Examined backend routes, controllers, and access-control logic.
+- Manually checked the identified issues and verified the relevant enquiry operations.
+
+**Task 4: Security and API Error Handling Review**
+- Reviewed authentication, authorization, API validation, and error handling.
+- Improved environment variable configuration and CORS validation.
+- Added cleanup of related enquiries when a property is deleted.
+- Improved enquiry validation error responses.
+- Reviewed rate limiting, pagination, and ownership-based access control.
+
+### Independent Verification
+
+The suggestions provided by CodeZero were reviewed before applying changes. Relevant functionality was manually tested using the application, API requests, and MongoDB verification.
+
+### Remaining Limitations
+
+- Property deletion and related enquiry deletion are not handled as a single database transaction.
+- JWT role information may remain unchanged until the token expires if a user's role is modified.
+- JWT tokens are stored in browser localStorage.
+- Some query filters and environment configuration checks could be strengthened further.
+
 ## About
 
 This project is part of my full-stack development learning journey. It helped me gain practical experience in building REST APIs, connecting a React frontend with a MongoDB database, implementing authentication, and managing application data.
