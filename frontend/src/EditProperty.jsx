@@ -25,6 +25,7 @@ function EditProperty() {
 
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
     const fetchProperty = async () => {
@@ -45,10 +46,12 @@ function EditProperty() {
         });
       } catch (error) {
         console.error(error);
-        setMessage("Unable to load property.");
-      } finally {
-        setLoading(false);
-      }
+        setLoadError(true);
+        setMessage("Unable to load property. Please try again.");
+      }  finally {
+  console.log("Finally block executed");
+  setLoading(false);
+}
     };
 
     fetchProperty();
@@ -89,6 +92,17 @@ function EditProperty() {
   }
 
   if (loading) return <h2>Loading property...</h2>;
+  if (loadError) {
+  return (
+    <div className="details-page">
+      <Link to="/">Back to Home</Link>
+      <h2>{message}</h2>
+      <button onClick={() => navigate("/")}>
+        Return to Home
+      </button>
+    </div>
+  );
+}
 
   return (
     <div className="details-page">
@@ -195,6 +209,7 @@ function EditProperty() {
         </form>
 
         {message && <p>{message}</p>}
+        
       </div>
     </div>
   );
